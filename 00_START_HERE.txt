@@ -1,0 +1,22 @@
+# IT143 – Deliverable 6.2
+## User Defined Functions and Triggers
+
+This project contains SQL scripts demonstrating the creation and testing of user-defined functions and triggers in SQL Server.
+
+### Project Structure
+
+1. **Fun with Functions**
+   - First Name: scripts for extracting a customer's first name.
+   - Last Name: scripts for extracting a customer's last name.
+
+2. **Fun with Triggers**
+   - Last Modified Date: scripts for tracking when a customer record is modified.
+   - Last Modified By: scripts for tracking the SQL Server user who modified a customer record.
+
+### Instructions
+- Open SQL Server Management Studio (SSMS).
+- Select the `EC_IT143_DA` database.
+- Run the scripts in each folder in numerical order (`s1`, `s2`, `s3`, etc.).
+- Review the comments and test results included in the scripts.
+
+**Commit message:** Adding deliverable 6.2.
