@@ -1,8 +1,8 @@
 
--- Step 2: Research the question
--- SQL Server provides RIGHT, REVERSE, and CHARINDEX
--- to extract the last word from a text value.
+USE EC_IT143_DA;
+GO
 
--- RIGHT returns characters from the right.
--- REVERSE reverses a string.
--- CHARINDEX finds the position of a character.
+-- Step 2: Begin creating an answer.
+-- I need to extract the characters before the first space
+-- in the ContactName column.
+-- I will first test a SQL expression, then create a function.

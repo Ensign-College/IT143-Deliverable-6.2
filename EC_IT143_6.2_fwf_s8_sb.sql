@@ -1,6 +1,6 @@
 
--- Step 8: Ask the next business question
--- How can we track when a customer record was last modified?
+USE EC_IT143_DA;
+GO
 
--- This question leads to the next section:
--- Fun with Triggers.
+-- Step 8: Ask the next question.
+-- How can I extract the last name from ContactName?

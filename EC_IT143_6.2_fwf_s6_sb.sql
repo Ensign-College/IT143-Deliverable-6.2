@@ -1,15 +1,18 @@
 
--- Step 6: Compare the function with the ad hoc query
-
 USE EC_IT143_DA;
 GO
 
 SELECT
+    CustomerID,
     ContactName,
-    RIGHT(
+
+    LEFT(
         LTRIM(RTRIM(ContactName)),
-        CHARINDEX(' ', REVERSE(LTRIM(RTRIM(ContactName))) + ' ') - 1
-    ) AS AdHocLastName,
-    dbo.fn_GetLastName(ContactName) AS FunctionLastName
-FROM dbo.t_w3_schools_customers;
+        CHARINDEX(' ', LTRIM(RTRIM(ContactName)) + ' ') - 1
+    ) AS AdHocResult,
+
+    dbo.fn_GetFirstName(ContactName) AS UDFResult
+
+FROM dbo.t_w3_schools_customers
+ORDER BY CustomerID;
 GO

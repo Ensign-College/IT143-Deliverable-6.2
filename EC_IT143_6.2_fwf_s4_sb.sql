@@ -1,26 +1,22 @@
 
--- Step 4: Create the user-defined function
-
 USE EC_IT143_DA;
 GO
 
-CREATE OR ALTER FUNCTION dbo.fn_GetLastName
-(
-    @ContactName VARCHAR(100)
-)
-RETURNS VARCHAR(100)
-AS
-BEGIN
-    DECLARE @CleanName VARCHAR(100);
+/*
+Research:
+LEFT extracts characters from the left side of a string.
+CHARINDEX finds the position of a character.
 
-    SET @CleanName = LTRIM(RTRIM(@ContactName));
+References:
+https://learn.microsoft.com/en-us/sql/t-sql/functions/left-transact-sql
+https://learn.microsoft.com/en-us/sql/t-sql/functions/charindex-transact-sql
+*/
 
-    IF @CleanName IS NULL OR @CleanName = ''
-        RETURN NULL;
-
-    RETURN RIGHT(
-        @CleanName,
-        CHARINDEX(' ', REVERSE(@CleanName) + ' ') - 1
-    );
-END;
+SELECT
+    ContactName,
+    LEFT(
+        LTRIM(RTRIM(ContactName)),
+        CHARINDEX(' ', LTRIM(RTRIM(ContactName)) + ' ') - 1
+    ) AS FirstName
+FROM dbo.t_w3_schools_customers;
 GO

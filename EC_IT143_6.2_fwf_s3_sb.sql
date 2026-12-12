@@ -1,14 +1,19 @@
 
--- Step 3: Test the logic with an ad hoc query
-
 USE EC_IT143_DA;
 GO
 
 SELECT
+    CustomerID,
     ContactName,
-    RIGHT(
-        LTRIM(RTRIM(ContactName)),
-        CHARINDEX(' ', REVERSE(LTRIM(RTRIM(ContactName))) + ' ') - 1
-    ) AS LastName
-FROM dbo.t_w3_schools_customers;
+    CASE
+        WHEN ContactName IS NULL THEN NULL
+        WHEN CHARINDEX(' ', LTRIM(RTRIM(ContactName))) = 0
+            THEN LTRIM(RTRIM(ContactName))
+        ELSE LEFT(
+            LTRIM(RTRIM(ContactName)),
+            CHARINDEX(' ', LTRIM(RTRIM(ContactName))) - 1
+        )
+    END AS FirstName
+FROM dbo.t_w3_schools_customers
+ORDER BY CustomerID;
 GO
